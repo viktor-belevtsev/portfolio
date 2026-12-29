@@ -1,0 +1,45 @@
+## 01 — Overview
+
+I designed and built Portfolio 2026 to show both the work and the decisions behind it. Prospective clients can see what I build and get in touch. Hiring managers and fellow developers can follow a design from prototype to working interface.
+
+## 02 — Concept
+
+What should someone be able to do in the first minute on my site?
+
+I wanted a visitor to meet me, open a project and find my email without scrolling through a long introduction. So I made the homepage itself the menu. The project cover opens the case study, and the contact card offers a direct way to write to me.
+
+## 03 — Visual Identity
+
+I used an asymmetric Bento grid for the Mosaic layout. The portrait and the featured project carry the most visual weight. Smaller tiles hold the controls. On a phone, the greeting sits beside the portrait, with the project and the technology stack paired below.
+
+IBM Plex Mono gives the English and Russian text a consistent rhythm. Against a mostly monochrome palette, the photographs stand out. The intertwined VB monogram ties the header to the opening animation.
+
+## 04 — Experience
+
+Switching languages keeps the current project open. The site remembers that choice and lets you pick a light or dark theme or follow your device.
+
+With one featured project, the card stays still. With several, it crossfades between them every eight seconds. You can pause, swipe or use the keyboard. Reduced motion turns off autoplay. Inside a project, you can open a screenshot and zoom in to read the details.
+
+## 05 — Engineering
+
+I generate the pages ahead of time so the article is readable before JavaScript loads. The browser picks a portrait sized for the screen. I reserve its space so the text stays still as the photo loads. On a slow connection, the VB mark appears there and fades into the portrait.
+
+## 06 — Performance
+
+I chose AVIF for the larger portrait on About, with WebP as a fallback. In an earlier lab comparison, the AVIF version cut the transfer size for that photo by **83%** compared with lossless WebP.
+
+| Page | Performance | LCP |
+| --- | ---: | ---: |
+| Home | 100 | 0.76 s |
+| About | 99 | 2.03 s |
+| Contact | 100 | 0.76 s |
+
+These are single lab runs on a local build with Lighthouse 13.9.1 and simulated mobile conditions. LCP measures when the largest content element appears. All three pages recorded zero layout shift. Actual load times depend on the visitor’s device and connection.
+
+## 07 — Technology Stack
+
+I built the interface with **Next.js, React and Tailwind CSS**. I use **next-intl** for localization and **MDX** for the articles. **TypeScript and Zod** help catch missing project details before a build. **Playwright** checks the main interactions in a browser.
+
+## 08 — Result
+
+A visitor can open a project, inspect the interface in detail and email me from the same page. As I add work, each case study supplies its own catalog entry and, if featured, its homepage card.

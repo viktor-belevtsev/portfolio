@@ -1,0 +1,62 @@
+/* Temporary route shell for reviewing the foundations before the content and Bento tasks. */
+@layer components {
+  .preview-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .preview-card {
+    display: grid;
+    overflow-wrap: anywhere;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--grid-gap);
+    padding: clamp(1.25rem, 6vw, 4.5rem);
+  }
+  .preview-copy {
+    min-width: 0;
+  }
+  .preview-copy h1 {
+    margin-block: 1.5rem 1rem;
+  }
+  .preview-description {
+    font-size: var(--text-lead);
+    letter-spacing: -0.015em;
+    color: var(--muted);
+    max-width: 38ch;
+    text-wrap: balance;
+  }
+  .preview-actions {
+    margin-top: 2rem;
+    gap: calc(3 * var(--spacing));
+  }
+  .preview-art {
+    width: min(100%, 22rem);
+    justify-self: center;
+    color: var(--accent);
+  }
+  @container (width < 17.75rem) {
+    .preview-card {
+      padding: 0.6rem;
+    }
+    .preview-actions > :is(a, button),
+    .preview-card .ui-tag {
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+  }
+  @media (width < 25rem) {
+    .preview-actions > :is(a, button) {
+      width: 100%;
+    }
+  }
+  @media (width >= theme(--breakpoint-md)) {
+    .preview-card {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+    .preview-art {
+      width: 108%;
+      max-width: 30rem;
+    }
+  }
+}

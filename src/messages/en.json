@@ -1,0 +1,125 @@
+{
+  "Contact": {
+    "title": "Contact",
+    "description": "Contact Viktor Belevtsev about building a website or a frontend for your product.",
+    "heading": "Let’s talk.",
+    "lead": "Tell me what you’re building and when you need it. If you have a design or a reference, send a link."
+  },
+  "Privacy": {
+    "title": "Privacy policy",
+    "description": "How this portfolio handles requests, preferences and contact information."
+  },
+  "Cookies": {
+    "title": "Cookie policy",
+    "description": "What the portfolio stores in your browser and how to remove it."
+  },
+  "Preferences": {
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "title": "Preferences",
+    "close": "Close preferences",
+    "reset": "Reset preferences",
+    "info": "Your language choice uses a cookie. Your browser remembers the theme and this tab remembers the VB animation. Reset restores the system theme and automatic language selection on the next unprefixed visit.",
+    "done": "Preferences reset. The current page keeps its language.",
+    "error": "Reset incomplete. Check your connection and browser storage permissions."
+  },
+  "Reader": {
+    "copy": "Copy code",
+    "copied": "Copied",
+    "error": "Select and copy the code manually",
+    "open": "Open image",
+    "close": "Close viewer",
+    "zoom": "Zoom",
+    "prev": "Previous image",
+    "next": "Next image",
+    "loading": "Loading…",
+    "failed": "Image failed to load",
+    "retry": "Retry"
+  },
+  "Social": {
+    "imageAlt": "Viktor Belevtsev, Frontend Developer, with his portrait and the intertwined VB monogram."
+  },
+  "Navigation": {
+    "label": "Main navigation",
+    "brand": "Portfolio",
+    "open": "Open navigation",
+    "close": "Close navigation",
+    "contact": "Contact",
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "switchLanguage": "Русский",
+    "preview": "Development preview",
+    "skip": "Skip to content",
+    "viewWork": "View projects"
+  },
+  "Footer": {
+    "title": "Let's build something together.",
+    "empty": "No public links yet",
+    "copyright": "© 2026 {name}",
+    "top": "Back to top",
+    "invitation": "Have a project in mind? Let's talk.",
+    "email": "Email"
+  },
+  "Theme": {
+    "label": "Color theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Preview": {
+    "trigger": "Preview notes",
+    "title": "About this preview",
+    "body": "You can explore the pages in English or Russian. The theme follows your device until you choose light or dark. This browser remembers your choice.",
+    "close": "Close dialog"
+  },
+  "Mosaic": {
+    "demo": "Demo",
+    "edition": "2026",
+    "empty": "No projects yet",
+    "title": "Developer portfolio",
+    "portrait": "Portrait of {name}",
+    "stack": "Site stack",
+    "skills": "Skills",
+    "about": "About me",
+    "work": "Projects",
+    "featured": "Featured projects",
+    "carousel": "Carousel",
+    "previous": "Previous project",
+    "next": "Next project",
+    "pause": "Pause automatic rotation",
+    "resume": "Resume automatic rotation"
+  },
+  "Home": {
+    "title": "Portfolio 2026",
+    "description": "Explore the projects section and learn more about the developer."
+  },
+  "Work": {
+    "category": "Category",
+    "table": "Data table",
+    "back": "All projects",
+    "home": "Back home",
+    "featured": "Featured",
+    "role": "Role",
+    "period": "Period",
+    "stack": "Technologies",
+    "repo": "Source code",
+    "demo": "Live demo",
+    "screens": "Screenshots",
+    "browse": "More projects",
+    "previous": "Previous project",
+    "next": "Next project",
+    "title": "Work",
+    "description": "Browse published projects and case studies.",
+    "emptyDescription": "This portfolio has no published projects yet. Visit the About page to explore the tools behind the site.",
+    "empty": "No projects have been published yet."
+  },
+  "About": {
+    "title": "About",
+    "description": "About the developer and the tools behind this site."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "This page does not exist. Return home or browse the work section."
+  }
+}

@@ -1,0 +1,210 @@
+@layer components {
+  .mosaic .reel {
+    position: relative;
+    cursor: default;
+  }
+  /* The static link's press offset must not move the controls under the pointer. */
+  .mosaic .reel:active,
+  .mosaic .reel-link:active {
+    translate: none;
+  }
+  /* Only the first card participates in grid sizing, including at text zoom. */
+  .reel-size {
+    display: contents;
+    visibility: hidden;
+  }
+  .reel-size > svg {
+    align-self: center;
+    width: min(82%, 11rem);
+    height: auto;
+  }
+  .reel-window {
+    position: absolute;
+    inset: 0;
+    container: showcase / size;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    border-radius: inherit;
+    color: var(--foreground);
+  }
+  .mosaic .reel-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    touch-action: pan-y pinch-zoom;
+    color: inherit;
+  }
+  .reel-slide {
+    position: absolute;
+    inset: 0.375rem 0.375rem 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    pointer-events: none;
+  }
+  /* Keep the ring clear of the counter below the link on narrow cards. */
+  .reel-link:focus-visible {
+    outline-offset: calc(-1 * var(--outline));
+  }
+  .reel-art {
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: calc(var(--radius-card) - 0.375rem);
+    color: var(--muted);
+    background: var(--surface-muted);
+  }
+  .reel-art > svg {
+    width: 52%;
+    height: 66%;
+  }
+  .reel-art .media-frame,
+  .reel-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .reel-art .media-frame[data-phase='error'] {
+    display: none;
+  }
+  .reel-copy {
+    padding: 0.65rem 0.625rem 0.35rem;
+  }
+  .mosaic .reel .reel-copy h2,
+  .mosaic .reel .reel-copy p {
+    padding: 0;
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+    text-wrap: wrap;
+  }
+  .reel-copy h2 span,
+  .reel-copy p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .reel-copy p {
+    margin-top: 0.35rem;
+    line-height: var(--leading-label);
+  }
+  .reel-controls,
+  .reel-buttons {
+    display: flex;
+    align-items: center;
+  }
+  .reel-controls {
+    gap: 0.625rem;
+    margin: 0 0.375rem 0.25rem 1rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .reel-progress {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .reel-progress span {
+    display: block;
+    height: 100%;
+    background: var(--foreground);
+    transform-origin: left;
+    animation: reel-progress linear both;
+    animation-play-state: paused;
+  }
+  .reel[data-running='true'] .reel-progress span {
+    animation-play-state: running;
+  }
+  .reel-buttons button {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-control);
+    color: var(--foreground);
+  }
+  .reel-buttons svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.7;
+  }
+  .reel-buttons button:focus-visible {
+    outline-offset: -4px;
+  }
+  .reel-buttons button:hover {
+    background: var(--surface-muted);
+  }
+  @container showcase (height < 18rem) or (width < 14rem) {
+    .reel-copy p {
+      display: none;
+    }
+  }
+  @container showcase (width < 14.5rem) {
+    .reel-controls {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 0.5rem;
+      margin: 0 0 0.125rem;
+    }
+    .reel-count {
+      padding-left: 0.75rem;
+    }
+    .reel-progress {
+      margin-right: 0.75rem;
+    }
+    .reel-buttons {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+    .reel-copy {
+      padding: 0.45rem 0.375rem 0.25rem;
+    }
+  }
+  @keyframes reel-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes reel-away {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes reel-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .reel[data-reduced='false'] [data-leaving] {
+      animation: reel-away var(--duration-reveal) var(--ease-ui) forwards;
+    }
+    .reel[data-reduced='false'] [data-leaving] + .reel-slide {
+      animation: reel-in var(--duration-reveal) var(--ease-ui) backwards;
+    }
+  }
+  .reel[data-reduced='true'] .reel-progress span {
+    animation: none;
+    background: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reel-playback,
+    .reel-progress span {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .reel-controls {
+      display: none;
+    }
+  }
+}

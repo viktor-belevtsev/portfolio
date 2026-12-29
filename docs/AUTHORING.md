@@ -1,0 +1,10 @@
+# Writing a project
+
+[Русский](AUTHORING.ru.md) · [Local setup](ARCHITECTURE.md) · [Media examples](../templates/README.md)
+
+1. Run `pnpm project:list` from the repository root. Choose a unique stable ID and a shared slug of at most 80 lowercase ASCII letters, digits and single hyphens between words. Avoid reserved Windows names. The directory name becomes the URL segment in both languages.
+2. Run `pnpm project:new` (Russian prompts) or copy [the starter](../templates/project) to `src/content/projects/<slug>/`. The wizard accepts regular local files from `.tools/project-inbox/`. Confirm with `да` to create a draft. Keep original photography, credentials and private material outside the tree.
+3. Set shared metadata in `project.json`. Keep `status` at `draft`. Smaller `order` values sort first, then slug. Use `featured` for homepage eligibility. Add only real HTTPS links and reviewed media. Place images under `media/` with matching dimensions. Do not put draft media in `public/`.
+4. Edit `en.json` and `ru.json` together. Supply title, summary and matching localized metadata, including alt text in gallery order. If captions are present, provide one per screenshot in both languages. Write both MDX articles. The page supplies the title. Start sections at level two, use HTTPS links and fenced code, and keep images in metadata. Imports, expressions and arbitrary JSX are rejected. Remove all template markers.
+5. Check with `pnpm project:validate`. Run `pnpm project:preview portfolio-2026` using your own slug. Inspect both languages on the isolated server at `127.0.0.1:3213`. Stop with Ctrl+C. This does not publish the source entry.
+6. After reviewing content, permissions and both layouts, change the status to `published`, validate and rebuild. Restart the dev server after edits. Return to `draft` or remove the entire directory to withdraw the entry from a subsequent build. Check the listing, direct URLs, links and sitemap. Draft status does not hide files in a public Git repository.

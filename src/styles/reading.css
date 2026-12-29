@@ -1,0 +1,123 @@
+@layer components {
+  .snippet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    min-width: 0;
+  }
+  .snippet-bar,
+  .viewer-bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: var(--text-small);
+    padding: 0.2rem 0.9rem;
+  }
+  .snippet-bar {
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .copy-code {
+    max-width: 100%;
+    flex-wrap: wrap;
+    color: var(--foreground);
+  }
+  .code-scroll {
+    overflow: auto;
+    border-radius: inherit;
+  }
+  .snippet pre {
+    border: 0;
+  }
+  .snippet code span {
+    color: light-dark(var(--day), var(--night));
+  }
+  .gallery-grid figure {
+    min-width: 0;
+  }
+  .gallery-grid figure a {
+    display: block;
+    cursor: zoom-in;
+    border-radius: var(--work-radius);
+  }
+  .gallery-grid figure img {
+    aspect-ratio: 16/10;
+    object-fit: contain;
+    background: var(--surface-muted);
+  }
+  .gallery-grid figcaption,
+  .viewer p {
+    font-size: var(--text-small);
+    margin-top: 0.65rem;
+    color: var(--muted);
+  }
+  .gallery-grid .viewer {
+    width: min(96vw, 100rem);
+    max-width: 96vw;
+    height: 94dvh;
+    max-height: 94dvh;
+    padding: clamp(0.4rem, 1.8vw, 1.625rem);
+    overflow: auto;
+  }
+  .viewer[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .viewer-bar {
+    padding: 0;
+    justify-content: center;
+  }
+  .viewer-bar button {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+    border-radius: var(--radius-control);
+    background: var(--surface-muted);
+  }
+  .viewer-bar button:hover {
+    color: var(--accent);
+  }
+  .viewer-stage {
+    flex: 1;
+    min-height: 8rem;
+    overflow: auto;
+    position: relative;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+  .viewer-stage[data-zoom='true'] {
+    touch-action: auto;
+  }
+  .viewer-stage img {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    object-fit: contain;
+  }
+  .viewer-stage[data-zoom='true'] img {
+    width: auto;
+    height: auto;
+    max-width: none;
+    min-width: 100%;
+  }
+  .viewer-stage :is([role='status'], [role='alert']) {
+    position: absolute;
+    inset: 30% 0 auto;
+    text-align: center;
+  }
+  .viewer p {
+    text-align: center;
+    margin: 0;
+  }
+  @media (scripting: none) {
+    .copy-code {
+      display: none;
+    }
+  }
+}

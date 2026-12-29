@@ -1,0 +1,316 @@
+@layer components {
+  :where(.media-frame) {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+  }
+  .case-gallery .media-frame {
+    align-self: start;
+  }
+  .media-skeleton {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--surface-muted);
+    color: var(--foreground);
+  }
+  .about-person .media-skeleton {
+    border-radius: 1.25rem;
+  }
+  .case .media-skeleton {
+    border-radius: var(--work-radius);
+  }
+  :is(.vb-assembly, .intro-mark) {
+    position: relative;
+    width: min(55%, 5.5rem);
+    aspect-ratio: 1;
+  }
+  :is(.vb-assembly, .intro-mark) svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Three overlapping cuts of the same official contour meet on the diagonal. */
+  :is(.vb-assembly, .intro-mark) svg:first-child {
+    clip-path: polygon(0 0, 58% 0, 20% 100%, 0 100%);
+    --x: -22%;
+    --y: 12%;
+  }
+  :is(.vb-assembly, .intro-mark) svg:nth-child(2) {
+    clip-path: polygon(57% 0, 100% 0, 100% 51%, 37.5% 51%);
+    --x: 15%;
+    --y: -18%;
+    --step: 1;
+  }
+  :is(.vb-assembly, .intro-mark) svg:last-child {
+    clip-path: polygon(38% 50%, 100% 50%, 100% 100%, 19% 100%);
+    --x: 25%;
+    --y: 14%;
+    --step: 2;
+  }
+
+  /* Fade only the overlay. The decoded photo stays opaque underneath. */
+  .media-frame[data-phase='crossfade'] .media-skeleton {
+    animation: fade-loader var(--duration-portrait) var(--ease-ui) forwards;
+  }
+  @keyframes fade-loader {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .media-frame[data-phase='crossfade'] img {
+      animation: settle-portrait var(--duration-portrait) var(--ease-ui);
+    }
+    @keyframes settle-portrait {
+      from {
+        transform: scale(1.025);
+      }
+    }
+    .media-skeleton::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 25%,
+        color-mix(in srgb, var(--foreground) 6%, transparent),
+        transparent 75%
+      );
+      animation: sweep var(--duration-shimmer) ease-in-out 3;
+    }
+    :is(.vb-assembly, .intro-mark) svg {
+      animation: assemble var(--duration-assemble) var(--ease-settle)
+        calc(var(--step, 0) * var(--stagger)) backwards;
+    }
+    .media-frame[data-phase='revealed'] img {
+      animation: resolve-image var(--duration-page) var(--ease-ui);
+    }
+    /* Let the browser paint the portrait and the primary text immediately. */
+    .mosaic .stack,
+    .mosaic .bio {
+      animation: tile-in var(--duration-reveal) var(--ease-settle)
+        calc(var(--step, 0) * var(--stagger)) backwards;
+    }
+    .mosaic .bio {
+      --step: 1;
+    }
+    .tile-arrow svg,
+    .tile h2 svg,
+    .contact-actions svg,
+    .site-nav svg,
+    .language-link svg,
+    .mosaic-credits svg,
+    .work-caption svg,
+    .case-back svg,
+    .case-neighbors svg,
+    .ui-link > svg {
+      transition: transform var(--duration-hover) var(--ease-ui);
+    }
+    .mosaic a.tile,
+    .case-neighbors a {
+      transition:
+        border-color var(--duration-hover),
+        background-color var(--duration-hover),
+        color var(--duration-hover);
+    }
+    :is(.mosaic a.tile, .case-neighbors a):is(:focus-visible, :active) {
+      border-color: var(--control-border);
+    }
+    .ui-button:enabled:active,
+    .ui-link:active {
+      translate: 0 1px;
+    }
+    .theme-picker :checked + span svg {
+      animation: select-icon var(--duration-page) var(--ease-ui);
+    }
+    .site-toggle svg {
+      animation: select-icon var(--duration-hover) var(--ease-ui);
+    }
+    html:has(#top:target) {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .tile:hover :is(.tile-arrow, h2) svg,
+    .contact-actions a:not(.contact-email):hover svg,
+    .work-entry:hover .work-caption svg {
+      transform: translate(2px, -2px);
+    }
+    .site-nav a:hover svg,
+    .mosaic-credits a:hover svg {
+      transform: translateY(-2px);
+    }
+    .language-link:hover svg {
+      transform: rotate(-14deg);
+    }
+    .identity a:hover svg,
+    .about-person a:hover svg,
+    .case-neighbors a:hover svg {
+      transform: translateX(2px);
+    }
+    .case-back:hover svg,
+    .case-neighbors a:has(.lucide-arrow-left):hover svg {
+      transform: translateX(-2px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (width < theme(--breakpoint-md)) {
+    .site-toggle[aria-expanded='true'] + nav {
+      animation: menu-in var(--duration-page) var(--ease-ui);
+    }
+  }
+
+  @keyframes tile-in {
+    from {
+      opacity: 0.78;
+      translate: 0 4px;
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0.7;
+      translate: 0 -4px;
+    }
+  }
+  @keyframes resolve-image {
+    from {
+      opacity: 0.86;
+    }
+  }
+  @keyframes assemble {
+    from {
+      opacity: 0;
+      transform: translate(var(--x), var(--y));
+    }
+  }
+  @keyframes sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes select-icon {
+    from {
+      opacity: 0.65;
+      transform: rotate(-12deg);
+    }
+  }
+}
+
+/* Routes swap atomically. Keep motion inside the page, without outgoing snapshots. */
+:root {
+  view-transition-name: none;
+}
+
+/* SSR entrance runs independently of hydration, image decoding and the real pending state. */
+@layer components {
+  .site-intro,
+  .portrait-intro {
+    display: none;
+  }
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .site-intro,
+    .portrait-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      pointer-events: none;
+      color: var(--foreground);
+      background: var(--background);
+      animation: intro-out 240ms ease 900ms both;
+    }
+    .site-intro {
+      --duration-assemble: 580ms;
+    }
+    .site-intro .intro-mark {
+      width: 6.5rem;
+    }
+    .site-intro::after {
+      content: '';
+      width: 6rem;
+      height: 2px;
+      background: currentColor;
+      transform-origin: left;
+      animation: intro-line 880ms ease-in-out both;
+    }
+    .portrait-intro {
+      position: absolute;
+      place-content: normal;
+      place-items: center;
+      border-radius: inherit;
+      z-index: 1;
+      background: var(--surface-muted);
+      animation-delay: 1640ms;
+    }
+    .about-person .portrait-intro {
+      border-radius: 1.25rem;
+    }
+    .portrait-intro .intro-mark svg {
+      animation-delay: calc(980ms + var(--step, 0) * var(--stagger));
+    }
+    body:has(:focus-visible) .site-intro,
+    .media-frame[data-phase='error'] .portrait-intro {
+      opacity: 0 !important;
+    }
+  }
+  @keyframes intro-line {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes intro-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+@layer components {
+  .route-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    height: 2px;
+    pointer-events: none;
+    background: var(--foreground);
+    transform-origin: left center;
+    opacity: 0;
+  }
+  .route-progress[data-phase='pending'] {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .route-progress {
+      transform: scaleX(0);
+    }
+    .route-progress[data-phase='pending'] {
+      transform: scaleX(0.92);
+      transition: transform 5s cubic-bezier(0.06, 0.65, 0.12, 1);
+    }
+    .route-progress[data-phase='complete'] {
+      transform: scaleX(1);
+      transition: transform 320ms var(--ease-ui);
+      animation: progress-out 160ms ease 320ms both;
+    }
+    @keyframes progress-out {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+  }
+}

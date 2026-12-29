@@ -1,0 +1,126 @@
+/* The UA chooses the system palette even when JavaScript is disabled. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f5f4f0, #111214);
+  --surface: light-dark(#fff, #1b1d21);
+  --cover-matte: #cececb;
+  --surface-muted: light-dark(#eeeee9, #23252a);
+  --foreground: light-dark(#191a1c, #f5f5f4);
+  --muted: light-dark(#52545a, #b1b4bd);
+  --border: light-dark(#d9dad6, #373940);
+  --control-border: light-dark(#858680, #83868e);
+  --accent: light-dark(#4359b5, #a7b5ff);
+  --accent-hover: light-dark(#32458e, #c3ccff);
+  --on-accent: light-dark(#fff, #11152b);
+  --focus: light-dark(#3455c9, #a7b5ff);
+  --scrim: rgb(12 14 20 / 48%);
+  --line: 1px;
+  --outline: 3px;
+  --target: 2.75rem;
+  --gutter: 1rem;
+  --grid-gap: 0.75rem;
+  --card-padding: 1.25rem;
+  --elevation-card: 0 1px 2px rgb(15 16 20 / 3%), 0 12px 36px -16px rgb(15 16 20 / 8%);
+  --elevation-control: 0 1px 3px rgb(15 16 20 / 12%);
+  --elevation-dialog: 0 24px 72px rgb(10 12 18 / 22%);
+  --duration-press: 120ms;
+  --duration-hover: 160ms;
+  --duration-dialog: 200ms;
+  --duration-reveal: 260ms;
+  --duration-page: 180ms;
+  --duration-portrait: 260ms;
+  --duration-assemble: 520ms;
+  --duration-shimmer: 1400ms;
+  --stagger: 38ms;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-control-border: var(--control-border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+  --shadow-card: var(--elevation-card);
+  --shadow-control: var(--elevation-control);
+  --shadow-dialog: var(--elevation-dialog);
+  --spacing-gutter: var(--gutter);
+  --spacing-card: var(--card-padding);
+  --spacing-grid: var(--grid-gap);
+  --spacing-target: var(--target);
+}
+
+@theme inline {
+  --font-mono:
+    var(--font-plex), ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+}
+
+@theme static {
+  --font-weight-body: 400;
+  --font-weight-label: 500;
+  --font-weight-heading: 600;
+  --text-display: clamp(1.875rem, 4.25vw, 3.75rem);
+  --text-title: clamp(1.3125rem, 1.9vw, 1.6875rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-lead: clamp(1rem, 1.35vw, 1.125rem);
+  --leading-heading: 1.2;
+  --leading-body: 1.57;
+  --leading-prose: 1.68;
+  --leading-label: 1.42;
+  --tracking-display: -0.042em;
+  --tracking-title: -0.035em;
+  --tracking-label: -0.02em;
+  --tracking-body: -0.014em;
+  --spacing: 0.25rem;
+  --container-site: 75rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-tag: 999px;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (width >= theme(--breakpoint-sm)) {
+  :root {
+    --gutter: 1.5rem;
+    --grid-gap: 1rem;
+    --card-padding: 1.5rem;
+  }
+}
+@media (width >= theme(--breakpoint-lg)) {
+  :root {
+    --gutter: 2.5rem;
+    --grid-gap: 1.5rem;
+    --card-padding: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-press: 0ms;
+    --duration-hover: 0ms;
+    --duration-dialog: 0ms;
+    --duration-reveal: 0ms;
+    --duration-page: 0ms;
+    --duration-portrait: 0ms;
+    --duration-assemble: 0ms;
+    --duration-shimmer: 0ms;
+    --stagger: 0ms;
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "displayName": {
+    "en": "Viktor Belevtsev",
+    "ru": "Виктор Белёвцев"
+  },
+  "portrait": {
+    "src": "/images/viktor-2026-home.webp",
+    "width": 768,
+    "height": 1024,
+    "widths": [129, 222, 255, 387, 444, 516, 666]
+  },
+  "aboutPortrait": {
+    "src": "/images/viktor-2026-about.webp",
+    "avif": true,
+    "width": 1440,
+    "height": 1440,
+    "widths": [300, 343, 472, 600, 686, 900, 944, 1029, 1200]
+  },
+  "email": "viktor.belevtsev@pm.me",
+  "links": [
+    {
+      "kind": "Telegram",
+      "url": "https://t.me/viktorbelevtsev"
+    },
+    {
+      "kind": "GitHub",
+      "url": "https://github.com/viktor-belevtsev"
+    }
+  ],
+  "skills": [],
+  "siteStack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "MDX",
+    "Git",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "GitHub",
+    "pnpm",
+    "Zod",
+    "Vitest",
+    "Playwright",
+    "ESLint",
+    "Prettier"
+  ],
+  "story": {
+    "en": {
+      "greeting": "Hi, I'm Viktor.",
+      "role": "Frontend Developer",
+      "arrangement": "Freelance",
+      "intro": "I build modern web interfaces with a focus on clean design, thoughtful interactions, and maintainable code.",
+      "heading": "I've always enjoyed building things.",
+      "bio": [
+        "Before getting into software development, I worked in construction. What drew me to the web was the familiar satisfaction of building something from the ground up — just with fewer tools and considerably less dust.",
+        "I learned frontend development through structured courses, independent study, and hands-on practice.",
+        "What I enjoy most is solving problems and turning lines of code into something both functional and visually compelling.",
+        "Today, my focus is modern frontend development."
+      ],
+      "nextTitle": "What's next",
+      "next": "My next goal is to expand into backend development and AI integration, building the skills to take a product from interface to infrastructure."
+    },
+    "ru": {
+      "greeting": "Привет, я\u00a0Виктор.",
+      "role": "Frontend-разработчик",
+      "arrangement": "Фриланс",
+      "intro": "Создаю современные веб-интерфейсы с вниманием к дизайну, деталям взаимодействия и качеству кода.",
+      "heading": "Мне всегда нравилось создавать.",
+      "bio": [
+        "До знакомства с программированием я работал в строительстве. В веб-разработке меня привлекло знакомое ощущение, когда создаёшь что-то с нуля, только инструментов требуется меньше и пыли значительно поубавилось.",
+        "Я осваивал frontend-разработку на курсах, самостоятельно и через практику.",
+        "Больше всего меня увлекает решение задач и возможность превращать строки кода во что-то одновременно функциональное и эстетичное.",
+        "Сегодня я сосредоточен на современной frontend-разработке."
+      ],
+      "nextTitle": "Что дальше",
+      "next": "Моя следующая цель — освоить backend-разработку и интеграцию искусственного интеллекта, чтобы самостоятельно создавать продукты от интерфейса до серверной инфраструктуры."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+## Overview
+
+This test article checks the reading width for a technical case study. Each section can be written independently and left out when its subject is irrelevant.
+
+### Responsibilities
+
+- Check keyboard focus and the order of links.
+- Check **long labels** and inline `code` on a narrow screen.
+
+## Problem and objectives
+
+> Can a reader move through a large example without losing the surrounding context?
+
+## Technical architecture
+
+The project catalog is generated from validated local content. The sample below illustrates the publication boundary.
+
+```ts
+const published = projects.filter(project => project.status === 'published');
+const path = '/work/this-is-an-intentionally-long-unbroken-sequence-for-testing-the-layout-of-preformatted-technical-examples-on-small-screens';
+```
+
+### Implementation decisions
+
+1. Read the metadata once.
+2. Select the corresponding language.
+3. Render the article in the selected order.
+
+| Field | Type | Purpose |
+| :--- | ---: | :---: |
+| slug | string | Stable identifier |
+| order | number | Index position |
+
+## Challenges and solutions
+
+Press <kbd>Tab</kbd> to reach the [example reference](https://example.org/). Check that long identifiers stay within the page.
+
+## Results
+
+This is the end of the layout fixture. No project results are claimed.

@@ -1,0 +1,585 @@
+@layer components {
+  /* Main shares the shell tracks, leaving cells for the rail and footer. */
+  .site-shell.mosaic {
+    container: mosaic / inline-size;
+    --grid-gap: 0.625rem;
+    --radius-card: 1rem;
+    --card-padding: clamp(0.875rem, 3vw, 1.75rem);
+    display: grid;
+    gap: var(--grid-gap);
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--container-site);
+    padding-block: 1rem;
+    align-content: center;
+    font-size: var(--text-small);
+    letter-spacing: var(--tracking-label);
+    overflow-wrap: anywhere;
+  }
+  .mosaic :is(header, main, footer) {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  .mosaic main {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    gap: var(--grid-gap);
+  }
+  .mosaic .site-header {
+    align-self: start;
+  }
+  .mosaic .site-nav svg {
+    display: none;
+  }
+  .mosaic .site-brand svg {
+    color: var(--foreground);
+  }
+  .mosaic .site-controls {
+    gap: 0.5rem;
+  }
+  .mosaic .theme-picker label {
+    flex: none;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: var(--card-padding);
+    min-width: 0;
+    border-radius: var(--radius-card);
+    border: var(--line) solid var(--border);
+    background: var(--surface);
+    color: var(--foreground);
+    box-shadow:
+      var(--elevation-card),
+      inset 0 1px color-mix(in srgb, var(--foreground) 4%, transparent);
+  }
+  .tile p,
+  .mosaic-credits {
+    font-weight: var(--font-weight-body);
+    color: var(--muted);
+  }
+  .tile h1,
+  .tile h2 {
+    font-weight: var(--font-weight-heading);
+    letter-spacing: var(--tracking-title);
+    line-height: var(--leading-heading);
+    font-size: clamp(1.0625rem, 2vw, 1.375rem);
+    text-wrap: balance;
+  }
+  .identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--radius-card);
+    border: var(--line) solid var(--border);
+    padding: var(--card-padding);
+    box-shadow: var(--elevation-card);
+    justify-content: space-between;
+    gap: 0.625rem;
+    background: color-mix(in srgb, var(--surface-muted) 40%, var(--surface));
+  }
+  .site-shell.mosaic .identity > .tile {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    min-height: 0;
+    background: transparent;
+  }
+  .identity p {
+    font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+    line-height: var(--leading-body);
+  }
+  .identity h1 {
+    font-size: clamp(1.25rem, 6.2vw, 2.625rem);
+    letter-spacing: var(--tracking-display);
+    max-width: 18ch;
+  }
+  .identity-mark {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-weight: var(--font-weight-label);
+  }
+  .portrait > .brand-mark {
+    padding: 20%;
+    color: var(--foreground);
+  }
+  .identity .ui-link {
+    color: inherit;
+    border-bottom: var(--line) solid var(--muted);
+  }
+  .portrait,
+  .project-image {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .portrait {
+    padding: 0;
+    min-height: 10rem;
+    background: var(--surface-muted);
+  }
+  .portrait > *,
+  .portrait img,
+  .project-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+  }
+  .project-image .media-frame {
+    position: absolute;
+    inset: 0;
+  }
+  .portrait img {
+    object-position: 50% top;
+  }
+  .tile :is(h2, .ui-link) svg {
+    flex: none;
+  }
+  .first h2,
+  .showcase h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+  }
+  .project-image {
+    width: 100%;
+    flex: 1;
+    min-height: 9rem;
+    border-radius: calc(var(--radius-card) - 0.375rem);
+    background: var(--surface-muted);
+  }
+  .showcase:has(.project-image) {
+    padding: 0.375rem;
+    gap: 0;
+  }
+  .showcase:has(.project-image) p {
+    padding: 0 0.625rem 0.75rem;
+  }
+  .showcase:has(.project-image) h2 {
+    padding: 0.75rem 0.625rem;
+    font-size: 1rem;
+  }
+  .first > svg,
+  .bio > svg {
+    color: var(--muted);
+    align-self: center;
+    height: auto;
+    width: min(82%, 11rem);
+  }
+  .bio > svg {
+    width: min(75%, 7rem);
+    transform: rotate(16deg);
+  }
+  .tile-arrow,
+  .mosaic-credits a {
+    display: grid;
+    place-items: center;
+    width: var(--target);
+    aspect-ratio: 1;
+    border: var(--line) solid var(--border);
+    border-radius: 50%;
+    align-self: end;
+    color: var(--foreground);
+  }
+  .stack {
+    padding: clamp(0.75rem, 1.45vw, 1.25rem);
+  }
+  .site-stack {
+    width: min(100%, 12rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .site-stack li {
+    display: grid;
+    place-items: center;
+    background: var(--surface-muted);
+    border-radius: 0.625rem;
+    aspect-ratio: 1;
+    font-weight: var(--font-weight-heading);
+    letter-spacing: -0.065em;
+    font-size: 0.8rem;
+  }
+  .site-stack svg {
+    width: 58%;
+  }
+  .site-stack b {
+    background: var(--foreground);
+    color: var(--surface-muted);
+    padding: 0.25em 0.15em 0 0.35em;
+    border-radius: 0.15em;
+    line-height: 1.35;
+  }
+  .skill-groups li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .skill-groups li + li {
+    margin-top: 0.5rem;
+  }
+  .mosaic-footer h2 {
+    font-size: clamp(1.625rem, 2.5vw, 2rem);
+    letter-spacing: var(--tracking-display);
+  }
+  .mosaic-footer ul,
+  .mosaic-credits {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .skill-groups span {
+    padding: 0.25rem 0.625rem;
+    background: var(--surface-muted);
+    border-radius: var(--radius-tag);
+  }
+  .mosaic .bio:has(.bio-next) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+  }
+  .bio-next h3 {
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-heading);
+    margin-bottom: 0.5rem;
+  }
+  .bio-next p {
+    line-height: 1.55;
+  }
+  .mosaic-footer p {
+    margin-top: 0.625rem;
+  }
+  .mosaic-footer ul {
+    gap: 0.25rem 1rem;
+  }
+  .mosaic-footer a {
+    text-underline-offset: 0.25em;
+  }
+  .mosaic-credits {
+    justify-content: space-between;
+  }
+  .mosaic-credits a span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  @media (hover: hover) {
+    .mosaic a.tile:hover {
+      color: var(--foreground);
+      border-color: var(--control-border);
+    }
+    .identity .ui-link:hover {
+      color: var(--accent-hover);
+    }
+  }
+  @media (width >= theme(--breakpoint-sm)) {
+    .site-shell.mosaic {
+      --grid-gap: 0.75rem;
+      --radius-card: 1.25rem;
+      padding-block: 1.5rem;
+    }
+  }
+  @media (width >= theme(--breakpoint-sm)) {
+    .site-shell.mosaic {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+  @media (width < theme(--breakpoint-sm)) {
+    .site-shell.mosaic {
+      --gutter: min(1rem, 16px);
+    }
+  }
+  @container mosaic (width < 17.75rem) {
+    .tile {
+      padding-inline: min(0.875rem, 12px);
+    }
+    .portrait {
+      padding: 0;
+    }
+    .tile h1,
+    .mosaic-footer h2 {
+      font-size: 1.2rem;
+    }
+    .tile h1,
+    .tile h2,
+    .tile p {
+      hyphens: auto;
+    }
+    .identity .ui-link {
+      justify-content: start;
+    }
+    .mosaic .site-stack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mosaic .identity-mark,
+    .tile .ui-link {
+      flex-wrap: wrap;
+    }
+    .tile h2 {
+      flex-wrap: wrap;
+    }
+  }
+  @container mosaic (width >= 17.75rem) {
+    .mosaic main {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .identity {
+      grid-column: span 4;
+    }
+    .portrait {
+      grid-column: span 2;
+    }
+    .first,
+    .stack {
+      grid-column: span 3;
+    }
+    .bio {
+      grid-column: span 6;
+    }
+    .mosaic .bio {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .mosaic .bio > svg {
+      width: 26%;
+    }
+  }
+  @container mosaic (17.75rem <= width < 40rem) {
+    .mosaic .identity {
+      display: contents;
+    }
+    .site-shell.mosaic .identity > .tile {
+      padding: var(--card-padding);
+      background: var(--surface);
+      border: var(--line) solid var(--border);
+      box-shadow: var(--elevation-card);
+    }
+    .showcase .project-image {
+      min-height: 6rem;
+    }
+    .showcase:has(.project-image) h2 {
+      gap: 0.25rem;
+      font-size: 0.9375rem;
+    }
+    .showcase h2 svg {
+      width: 1rem;
+    }
+    .identity-body {
+      grid-column: span 4;
+      min-height: 9rem;
+    }
+    .identity-body .identity-mark {
+      font-size: clamp(0.8125rem, 4.3cqw, 0.875rem);
+      flex-direction: column;
+      align-items: start;
+    }
+    .identity-intro {
+      grid-column: 1/-1;
+      gap: 0.25rem;
+    }
+    .portrait {
+      grid-row: 1;
+      grid-column: 5/-1;
+      min-height: clamp(9rem, 50cqw, 17rem);
+    }
+  }
+  @container mosaic (width >= 40rem) {
+    .mosaic main {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .identity {
+      grid-column: span 5;
+    }
+    .identity h1 {
+      font-size: clamp(1.5625rem, 3.5cqw, 2.5rem);
+    }
+    .portrait {
+      grid-column: span 3;
+    }
+    .first,
+    .stack {
+      grid-column: span 4;
+    }
+    .mosaic .bio {
+      grid-column: span 8;
+    }
+    .mosaic :is(.tile, .identity) {
+      min-height: clamp(13rem, 25svh, 17rem);
+    }
+    .mosaic .mosaic-footer {
+      min-height: 0;
+    }
+    .mosaic-credits {
+      gap: 1.5rem;
+    }
+  }
+  @container mosaic (40rem <= width < 59rem) {
+    /* Keep the approved crop independent of the number of intro lines. */
+    .mosaic .portrait {
+      min-height: 17.625rem;
+    }
+    .identity p {
+      font-size: var(--text-small);
+      line-height: var(--leading-label);
+    }
+  }
+  @container mosaic (59rem <= width < 70rem) {
+    .mosaic .bio:has(.bio-next) {
+      grid-column: 3/7;
+    }
+    .mosaic:has(.bio-next) .mosaic-footer {
+      grid-column: 7/11;
+    }
+    .mosaic .site-stack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mosaic-footer .contact-actions li:first-child {
+      flex-basis: 100%;
+    }
+    .mosaic .mosaic-credits {
+      gap: 0.5rem;
+    }
+  }
+  @container mosaic (width >= 59rem) {
+    .mosaic main {
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      grid-row: 1/3;
+    }
+    .mosaic :is(.tile, .identity) {
+      min-height: clamp(16rem, 36svh, 21rem);
+    }
+    .mosaic .portrait {
+      min-height: clamp(17.4375rem, 36svh, 21rem);
+    }
+    .identity {
+      grid-column: span 5;
+    }
+    .portrait {
+      grid-column: span 2;
+    }
+    .first {
+      grid-column: span 3;
+    }
+    .stack {
+      grid-column: 1/3;
+      grid-row: 2;
+    }
+    .mosaic .bio {
+      grid-column: 3/6;
+      flex-direction: column;
+      align-items: start;
+      flex-wrap: nowrap;
+    }
+    .mosaic .bio > svg {
+      width: min(65%, 8rem);
+    }
+    .mosaic .mosaic-footer {
+      position: relative;
+      display: flex;
+      align-items: start;
+      grid-column: 6/11;
+      grid-row: 2;
+    }
+    .mosaic .site-header {
+      position: relative;
+      z-index: 1;
+      grid-column: 11/-1;
+      grid-row: 1/3;
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(6rem, 1fr) auto auto;
+      align-self: stretch;
+      gap: var(--grid-gap);
+    }
+    .mosaic .site-brand {
+      width: 100%;
+      margin: 0;
+      flex-direction: column;
+      align-self: stretch;
+      background: var(--surface);
+      border: var(--line) solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--elevation-card);
+      font-size: var(--text-small);
+      text-align: center;
+      padding: 0.625rem;
+      gap: 0.25rem;
+    }
+    .mosaic .site-brand svg {
+      width: clamp(3rem, 6cqw, 5rem);
+      height: auto;
+    }
+    .mosaic .site-brand span {
+      display: inline;
+    }
+    .mosaic .site-nav {
+      grid-column: auto;
+      grid-row: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding: 0;
+    }
+    .mosaic .site-nav a.ui-link,
+    .mosaic .language-link,
+    .mosaic .theme-picker {
+      background: var(--surface);
+      box-shadow: var(--elevation-card);
+      border-radius: var(--radius-control);
+      border: var(--line) solid var(--border);
+    }
+    .mosaic .site-nav a {
+      aspect-ratio: 1.15;
+      color: var(--muted);
+    }
+    .mosaic .site-nav a[aria-current] {
+      color: var(--foreground);
+      background: var(--surface-muted);
+    }
+    .mosaic .site-nav a span {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .mosaic .site-nav svg {
+      display: block;
+    }
+    .mosaic .site-controls {
+      flex-direction: column;
+      align-self: stretch;
+      align-items: stretch;
+      gap: var(--grid-gap);
+    }
+    .mosaic .language-link {
+      min-height: 3.5rem;
+      gap: 0.625rem;
+      color: var(--foreground);
+    }
+    .mosaic .language-link svg {
+      color: var(--muted);
+    }
+    .mosaic .theme-picker {
+      justify-content: space-around;
+      padding-block: 0.5rem;
+    }
+    .mosaic .site-header a:hover {
+      border-color: var(--control-border);
+      color: var(--accent-hover);
+    }
+  }
+}

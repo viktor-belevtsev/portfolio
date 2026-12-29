@@ -1,0 +1,64 @@
+# Dependencies and caches
+node_modules/
+.pnpm-store/
+.cache/
+.turbo/
+/.tools/
+# Next.js and build output
+/src/content/generated/
+.next/
+out/
+dist/
+build/
+next-env.d.ts
+*.tsbuildinfo
+# Secrets: only the safe tracked template is excluded from the ignore rule
+.env
+.env.*
+!/.env.example
+.npmrc
+.netrc
+*.p8
+*.jks
+*.ppk
+id_rsa
+id_ed25519
+*.pem
+*.key
+*.pfx
+*.p12
+# Private originals and local review packages
+*.zip
+*.png
+*.webp
+!public/images/vb-bento-*.png
+!public/images/viktor-2026-*.webp
+!docs/assets/*.png
+!docs/assets/*.webp
+!src/content/projects/*/media/*.png
+!src/content/projects/*/media/*.webp
+!templates/project/media/*.png
+!templates/project/media/*.webp
+*.har
+*.trace.zip
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+# Deployment
+.vercel/
+# Logs / temp
+*.log
+tmp/
+temp/
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini

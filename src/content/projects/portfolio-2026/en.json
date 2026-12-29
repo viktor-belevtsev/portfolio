@@ -1,0 +1,23 @@
+{
+  "title": "Portfolio 2026",
+  "summary": "A bilingual portfolio built on a Bento grid.",
+  "category": "Personal website",
+  "role": "Design and frontend",
+  "coverAlt": "About in English on a desktop and Contact in Russian on a phone",
+  "screenshotAlts": [
+    "Dark homepage with the featured Portfolio 2026 card beside the portrait",
+    "The same project and navigation on the light homepage",
+    "Russian mobile layout with the introduction beside the portrait",
+    "The About page pairs a square portrait with my story",
+    "Work index with one featured project and its technology labels",
+    "Russian Contact page with email, Telegram and GitHub links"
+  ],
+  "captions": [
+    "The featured project opens directly from the grid.",
+    "The same grid in light mode.",
+    "On mobile, the project sits next to the technology stack.",
+    "A different crop and a wider reading column on About.",
+    "A single project uses the full width of the catalog.",
+    "Visitors can reach me by email or Telegram."
+  ]
+}
